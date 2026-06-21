@@ -95,6 +95,20 @@ def ingest(
 
 
 @app.command()
+def build() -> None:
+    """Build the single-source graph (nodes + edges) from staging."""
+    from civicgraph.graph.build import build_graph
+
+    con = db.connect()
+    try:
+        counts = build_graph(con)
+    finally:
+        con.close()
+    typer.echo("Built graph from staging:")
+    typer.echo(json.dumps(counts, indent=2))
+
+
+@app.command()
 def serve() -> None:
     """Run the MCP server over stdio."""
     from civicgraph.server.app import run_stdio

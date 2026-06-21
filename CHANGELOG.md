@@ -4,6 +4,12 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### M3 — Build the graph (pre-resolution)
+- `resolve/normalize.py`: shared name normalizer (`"LAST, FIRST"` → `"first last"`, org-suffix stripping) used for node-keying and (later) matching.
+- `graph/build.py`: staging → raw per-source `nodes` (deduped by stable `local_id` else normalized name [+ state for people]) + `edges`, with an **identity** `node_map`/`entities` so the graph is queryable on one source before any merge.
+- `graph/query.py`: `entity_profile` (attrs/aliases/sources + edges summarized by type, full provenance per edge) and `connections` (n-hop BFS with edge-type filter), both via `node_map` so they work pre- and post-resolution.
+- `civicgraph build`. Sample slice builds to 24 nodes / 22 edges; +5 tests (incl. the single-source-before-resolution invariant).
+
 ### M2 — Source adapters (snapshot → normalize)
 - `adapters/{fec,lda,usaspending}.py` mirroring one pattern: live fetch → raw snapshot → pure `normalize` into the common `StagingRecord` shape. FEC = donations + candidate↔committee links; LDA = registrant→client + lobbyist→registrant/client; USASpending = recipient→agency.
 - `core/http.py`: disk-cached client with exponential backoff (honors `Retry-After`) and a request-rate floor for FEC's 1,000/hr. LDA adapter tries `lda.senate.gov` then falls back to `lda.gov`.
