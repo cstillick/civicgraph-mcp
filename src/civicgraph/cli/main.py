@@ -142,6 +142,70 @@ def resolve_name(
 
 
 @app.command()
+def profile(entity_id: str = typer.Argument(..., help="Canonical entity id.")) -> None:
+    """Show an entity profile: aliases, sources, and sourced edges by type."""
+    from civicgraph.graph.query import entity_profile
+
+    con = db.connect()
+    try:
+        result = entity_profile(con, entity_id)
+    finally:
+        con.close()
+    typer.echo(json.dumps(result or {"entity_id": entity_id, "found": False}, indent=2))
+
+
+@app.command()
+def connections(
+    entity_id: str = typer.Argument(..., help="Canonical entity id."),
+    hops: int = typer.Option(1, "--hops", help="Traversal depth."),
+    types: str = typer.Option("", "--types", help="Comma-separated edge types to follow."),
+) -> None:
+    """Show neighboring entities within N hops, optionally filtered by edge type."""
+    from civicgraph.graph.query import connections as run_connections
+
+    type_list = [t.strip() for t in types.split(",") if t.strip()] or None
+    con = db.connect()
+    try:
+        result = run_connections(con, entity_id, hops=hops, types=type_list)
+    finally:
+        con.close()
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command()
+def path(
+    entity_a: str = typer.Argument(..., help="Start entity id."),
+    entity_b: str = typer.Argument(..., help="End entity id."),
+    max_hops: int = typer.Option(4, "--max-hops", help="Maximum path length."),
+) -> None:
+    """Find the shortest sourced path between two entities."""
+    from civicgraph.graph.query import path_between
+
+    con = db.connect()
+    try:
+        result = path_between(con, entity_a, entity_b, max_hops=max_hops)
+    finally:
+        con.close()
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command()
+def search(
+    query: str = typer.Argument(..., help="Text to search for."),
+    limit: int = typer.Option(10, "--limit", help="Max results."),
+) -> None:
+    """Full-text search across entity names and aliases."""
+    from civicgraph.graph.query import search as run_search
+
+    con = db.connect()
+    try:
+        result = run_search(con, query, limit=limit)
+    finally:
+        con.close()
+    typer.echo(json.dumps(result, indent=2))
+
+
+@app.command()
 def serve() -> None:
     """Run the MCP server over stdio."""
     from civicgraph.server.app import run_stdio

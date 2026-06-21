@@ -4,6 +4,11 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### M5 — Graph query tools
+- `graph/query.py`: `path_between` (BFS shortest sourced path between two entities) and `search` (fuzzy full-text over names + aliases).
+- All five tools wired into the FastMCP server: `resolve_entity`, `entity_profile`, `connections`, `path_between`, `search` (+ `ping`/`graph_stats`); matching CLI commands (`profile`, `connections`, `path`, `search`).
+- End-to-end MCP test drives search → resolve → profile → path over stdio. On the slice, `path_between(Oklahoma Prosperity PAC, Department of the Army)` returns the 2-hop **donation → contract** path through the resolved donor-contractor Heartland, every edge carrying its source URL/amount/date. +6 tests.
+
 ### M4 — Entity resolution (the core)
 - `resolve/blocking.py`: candidate-pair generation (cross-source, same-kind, shared block key) to avoid O(n²).
 - `resolve/score.py`: explainable weighted-feature scoring — a strong name alone never merges; identity needs corroboration (shared employer/firm, state, zip), and conflicting state is penalized hard. Every score ships with its features.

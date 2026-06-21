@@ -8,9 +8,10 @@ and ``connections`` (M3); ``path_between`` and ``search`` are added in M5.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import defaultdict, deque
 
 import duckdb
+from rapidfuzz import fuzz
 
 from civicgraph.core import db
 
@@ -179,6 +180,134 @@ def connections(
         "types": types,
         "neighbors": neighbors,
     }
+
+
+def path_between(
+    con: duckdb.DuckDBPyConnection,
+    entity_a: str,
+    entity_b: str,
+    max_hops: int = 4,
+) -> dict:
+    """Shortest path between two entities (BFS over the canonical graph).
+
+    Returns the node sequence and the connecting edges, each with provenance —
+    the core "how are these two connected?" / follow-the-money query.
+    """
+    ea, eb = get_entity(con, entity_a), get_entity(con, entity_b)
+    if ea is None or eb is None:
+        return {"from": entity_a, "to": entity_b, "found": False, "reason": "unknown entity"}
+    if entity_a == entity_b:
+        return {
+            "from": entity_a,
+            "to": entity_b,
+            "found": True,
+            "hops": 0,
+            "nodes": [_node_brief(ea)],
+            "edges": [],
+        }
+
+    adj = _adjacency(con, None)
+    prev: dict[str, tuple[str, dict, str] | None] = {entity_a: None}
+    depth = {entity_a: 0}
+    q = deque([entity_a])
+    found = False
+    while q and not found:
+        u = q.popleft()
+        if depth[u] >= max_hops:
+            continue
+        for neighbor, edge, direction in adj.get(u, []):
+            if neighbor not in prev:
+                prev[neighbor] = (u, edge, direction)
+                depth[neighbor] = depth[u] + 1
+                if neighbor == entity_b:
+                    found = True
+                    break
+                q.append(neighbor)
+
+    if entity_b not in prev:
+        return {
+            "from": entity_a,
+            "to": entity_b,
+            "found": False,
+            "reason": f"no path within {max_hops} hops",
+        }
+
+    # Reconstruct b -> a, then reverse.
+    chain_edges: list[dict] = []
+    chain_nodes: list[str] = [entity_b]
+    cur = entity_b
+    while prev[cur] is not None:
+        p, edge, _direction = prev[cur]
+        chain_edges.append(
+            {
+                "from": p,
+                "to": cur,
+                "type": edge["type"],
+                "edge_src": edge["src"],
+                "edge_dst": edge["dst"],
+                "source": edge["source"],
+                "source_record_url": edge["source_record_url"],
+                "amount": edge["amount"],
+                "date": edge["date"],
+            }
+        )
+        chain_nodes.append(p)
+        cur = p
+    chain_nodes.reverse()
+    chain_edges.reverse()
+
+    nodes = [_node_brief(get_entity(con, nid)) for nid in chain_nodes]
+    return {
+        "from": entity_a,
+        "from_name": ea["canonical_name"],
+        "to": entity_b,
+        "to_name": eb["canonical_name"],
+        "found": True,
+        "hops": len(chain_edges),
+        "nodes": nodes,
+        "edges": chain_edges,
+    }
+
+
+def _node_brief(ent: dict | None) -> dict:
+    if ent is None:
+        return {}
+    return {
+        "entity_id": ent["id"],
+        "canonical_name": ent["canonical_name"],
+        "kind": ent["kind"],
+        "sources": ent.get("sources", []),
+    }
+
+
+def search(con: duckdb.DuckDBPyConnection, query: str, limit: int = 10) -> dict:
+    """Full-text-ish search across entity names + aliases, ranked by similarity."""
+    rows = con.execute(
+        "SELECT id, kind, canonical_name, aliases_json, sources_json FROM entities"
+    ).fetchall()
+    q = query.lower().strip()
+    scored: list[tuple[float, dict]] = []
+    for eid, kind, cname, aliases_json, sources_json in rows:
+        aliases = db.loads(aliases_json) or []
+        candidates = [cname, *aliases]
+        score = max(fuzz.WRatio(query, c) for c in candidates) / 100.0
+        if q and any(q in c.lower() for c in candidates):
+            score = max(score, 0.85)  # substring hits rank high
+        scored.append(
+            (
+                score,
+                {
+                    "entity_id": eid,
+                    "canonical_name": cname,
+                    "kind": kind,
+                    "sources": db.loads(sources_json) or [],
+                    "score": round(score, 3),
+                },
+            )
+        )
+    scored.sort(key=lambda x: x[0], reverse=True)
+    results = [r for s, r in scored if s >= 0.5][:limit]
+    return {"query": query, "count": len(results), "results": results}
 
 
 def find_entity_ids(con: duckdb.DuckDBPyConnection, substring: str) -> list[tuple[str, str]]:
