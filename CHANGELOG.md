@@ -4,6 +4,15 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### M2 — Source adapters (snapshot → normalize)
+- `adapters/{fec,lda,usaspending}.py` mirroring one pattern: live fetch → raw snapshot → pure `normalize` into the common `StagingRecord` shape. FEC = donations + candidate↔committee links; LDA = registrant→client + lobbyist→registrant/client; USASpending = recipient→agency.
+- `core/http.py`: disk-cached client with exponential backoff (honors `Retry-After`) and a request-rate floor for FEC's 1,000/hr. LDA adapter tries `lda.senate.gov` then falls back to `lda.gov`.
+- Committed **synthetic** Oklahoma sample extracts (shipped in-package) in real API shapes, with 6 genuine cross-source entities + 1 same-name hard negative.
+- `civicgraph ingest --slice` (offline samples by default, `--live` for APIs); idempotent per-source staging load with full provenance (source, record id, URL, as-of). +8 tests.
+
+### M1 — Bounded slice
+- `core/slices.py`: machine-readable `oklahoma-2024` slice (concrete per-source filters) + `docs/slice.md` rationale; `civicgraph slices`.
+
 ### M0 — Scaffold
 - `pyproject.toml` (uv, hatchling, src layout); packages `civicgraph/{core,adapters,resolve,graph,server,cli}`.
 - Core: typed `Settings` (env/.env), pydantic data model (`Entity`, `Edge`, `MatchResult`, `StagingRecord`, `EntityRef`), DuckDB store with the node/edge/`node_map`/`entities`/`match_candidates` schema (non-destructive resolution design).

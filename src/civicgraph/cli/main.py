@@ -8,6 +8,7 @@ Data commands (`ingest`, `build`, `resolve`, `resolve-name`, `connections`,
 from __future__ import annotations
 
 import json
+from datetime import date
 
 import typer
 
@@ -64,6 +65,33 @@ def slices() -> None:
     for s in list_slices():
         typer.echo(f"{s.name}  (state={s.state}, cycle={s.cycle}, years={s.years})")
         typer.echo(f"    {s.description}")
+
+
+@app.command()
+def ingest(
+    slice_name: str = typer.Option("oklahoma-2024", "--slice", help="Slice to ingest."),
+    live: bool = typer.Option(
+        False, "--live", help="Fetch from live APIs (needs keys). Default: committed samples."
+    ),
+    as_of: str = typer.Option(
+        "", "--as-of", help="Provenance date for edges (YYYY-MM-DD). Default: today."
+    ),
+) -> None:
+    """Ingest a slice into the staging table (offline samples by default)."""
+    from civicgraph.core.slices import get_slice
+    from civicgraph.ingest import ingest_slice
+
+    settings = get_settings()
+    slc = get_slice(slice_name)
+    con = db.connect(settings)
+    try:
+        counts = ingest_slice(
+            con, slc, as_of=as_of or date.today().isoformat(), live=live, settings=settings
+        )
+    finally:
+        con.close()
+    typer.echo(f"Ingested slice '{slice_name}'" + (" (live)" if live else " (samples)"))
+    typer.echo(json.dumps(counts, indent=2))
 
 
 @app.command()

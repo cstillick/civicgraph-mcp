@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "filing_uuid": "f1000000-0000-4000-8000-000000000001",
+      "filing_year": 2024,
+      "filing_type": "Q1",
+      "filing_type_display": "First Quarter Report",
+      "dt_posted": "2024-04-20T14:05:00Z",
+      "income": "40000.00",
+      "expenses": null,
+      "filing_document_url": "https://lda.senate.gov/filings/public/filing/f1000000-0000-4000-8000-000000000001/print/",
+      "registrant": { "id": 400111, "name": "Sooner State Government Relations", "state": "OK" },
+      "client": { "id": 500222, "client_id": 500222, "name": "Redbud Energy Partners, LLC", "state": "OK" },
+      "lobbying_activities": [
+        {
+          "general_issue_code": "ENG",
+          "description": "Federal energy permitting and grid modernization.",
+          "lobbyists": [
+            { "lobbyist": { "id": 9001, "first_name": "Margaret", "last_name": "Whitfield" } },
+            { "lobbyist": { "id": 9002, "first_name": "Raymond", "last_name": "Begaye" } }
+          ]
+        }
+      ]
+    },
+    {
+      "filing_uuid": "f2000000-0000-4000-8000-000000000002",
+      "filing_year": 2024,
+      "filing_type": "Q2",
+      "filing_type_display": "Second Quarter Report",
+      "dt_posted": "2024-07-18T11:30:00Z",
+      "income": "25000.00",
+      "expenses": null,
+      "filing_document_url": "https://lda.senate.gov/filings/public/filing/f2000000-0000-4000-8000-000000000002/print/",
+      "registrant": { "id": 400111, "name": "Sooner State Government Relations", "state": "OK" },
+      "client": { "id": 500333, "client_id": 500333, "name": "Tallgrass Municipal Authority", "state": "OK" },
+      "lobbying_activities": [
+        {
+          "general_issue_code": "ENV",
+          "description": "Clean water infrastructure appropriations.",
+          "lobbyists": [
+            { "lobbyist": { "id": 9001, "first_name": "Margaret", "last_name": "Whitfield" } }
+          ]
+        }
+      ]
+    },
+    {
+      "filing_uuid": "f3000000-0000-4000-8000-000000000003",
+      "filing_year": 2024,
+      "filing_type": "Q2",
+      "filing_type_display": "Second Quarter Report",
+      "dt_posted": "2024-07-19T09:15:00Z",
+      "income": "15000.00",
+      "expenses": null,
+      "filing_document_url": "https://lda.senate.gov/filings/public/filing/f3000000-0000-4000-8000-000000000003/print/",
+      "registrant": { "id": 400999, "name": "Capitol Beltway Advisors", "state": "DC" },
+      "client": { "id": 500333, "client_id": 500333, "name": "Tallgrass Municipal Authority", "state": "OK" },
+      "lobbying_activities": [
+        {
+          "general_issue_code": "TRA",
+          "description": "Surface transportation reauthorization.",
+          "lobbyists": [
+            { "lobbyist": { "id": 9007, "first_name": "James", "last_name": "Carter" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

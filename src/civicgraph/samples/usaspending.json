@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "internal_id": 100001,
+      "generated_internal_id": "CONT_AWD_DE0001_8900_-NONE-_-NONE-",
+      "Award ID": "DE-EE0009001",
+      "Recipient Name": "REDBUD ENERGY PARTNERS L.L.C.",
+      "recipient_id": "uei-redbud-0001-C",
+      "recipient_state": "OK",
+      "Awarding Agency": "Department of Energy",
+      "Awarding Sub Agency": "Office of Energy Efficiency and Renewable Energy",
+      "Award Amount": 1850000.0,
+      "Start Date": "2023-09-01",
+      "Action Date": "2023-09-01"
+    },
+    {
+      "internal_id": 100002,
+      "generated_internal_id": "CONT_AWD_W9120001_2100_-NONE-_-NONE-",
+      "Award ID": "W912BV24C0001",
+      "Recipient Name": "HEARTLAND DEFENSE SYSTEMS INC",
+      "recipient_id": "uei-heartland-0002-C",
+      "recipient_state": "OK",
+      "Awarding Agency": "Department of the Army",
+      "Awarding Sub Agency": "Army Contracting Command",
+      "Award Amount": 4200000.0,
+      "Start Date": "2024-02-15",
+      "Action Date": "2024-02-15"
+    },
+    {
+      "internal_id": 100003,
+      "generated_internal_id": "CONT_AWD_EPA0001_6800_-NONE-_-NONE-",
+      "Award ID": "EPA-R6-2024-0042",
+      "Recipient Name": "TALLGRASS MUNICIPAL AUTHORITY",
+      "recipient_id": "uei-tallgrass-0003-C",
+      "recipient_state": "OK",
+      "Awarding Agency": "Environmental Protection Agency",
+      "Awarding Sub Agency": "Region 6",
+      "Award Amount": 900000.0,
+      "Start Date": "2024-05-30",
+      "Action Date": "2024-05-30"
+    }
+  ]
+}

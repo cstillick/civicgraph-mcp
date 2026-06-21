@@ -1,0 +1,121 @@
+{
+  "schedule_a": [
+    {
+      "sub_id": "4081320240000001",
+      "contributor_name": "WHITFIELD, MARGARET A",
+      "contributor_first_name": "MARGARET",
+      "contributor_last_name": "WHITFIELD",
+      "entity_type": "IND",
+      "is_individual": true,
+      "contributor_state": "OK",
+      "contributor_city": "TULSA",
+      "contributor_zip": "74103",
+      "contributor_employer": "REDBUD ENERGY PARTNERS",
+      "contributor_occupation": "EXECUTIVE",
+      "contribution_receipt_amount": 2900.0,
+      "contribution_receipt_date": "2024-03-15",
+      "committee_id": "C00222222",
+      "committee": { "committee_id": "C00222222", "name": "FRIENDS OF DALE HARTWELL" }
+    },
+    {
+      "sub_id": "4081320240000002",
+      "contributor_name": "REDBUD ENERGY PARTNERS LLC",
+      "entity_type": "ORG",
+      "is_individual": false,
+      "contributor_state": "OK",
+      "contributor_city": "TULSA",
+      "contributor_zip": "74103",
+      "contribution_receipt_amount": 5000.0,
+      "contribution_receipt_date": "2024-05-02",
+      "committee_id": "C00111111",
+      "committee": { "committee_id": "C00111111", "name": "OKLAHOMA PROSPERITY PAC" }
+    },
+    {
+      "sub_id": "4081320240000003",
+      "contributor_name": "SOONER STATE GOVERNMENT RELATIONS",
+      "entity_type": "ORG",
+      "is_individual": false,
+      "contributor_state": "OK",
+      "contributor_city": "OKLAHOMA CITY",
+      "contributor_zip": "73102",
+      "contribution_receipt_amount": 3500.0,
+      "contribution_receipt_date": "2024-06-20",
+      "committee_id": "C00333333",
+      "committee": { "committee_id": "C00333333", "name": "SOONER VICTORY FUND" }
+    },
+    {
+      "sub_id": "4081320240000004",
+      "contributor_name": "HEARTLAND DEFENSE SYSTEMS, INC.",
+      "entity_type": "ORG",
+      "is_individual": false,
+      "contributor_state": "OK",
+      "contributor_city": "LAWTON",
+      "contributor_zip": "73501",
+      "contribution_receipt_amount": 7500.0,
+      "contribution_receipt_date": "2024-04-11",
+      "committee_id": "C00111111",
+      "committee": { "committee_id": "C00111111", "name": "OKLAHOMA PROSPERITY PAC" }
+    },
+    {
+      "sub_id": "4081320240000005",
+      "contributor_name": "CARTER, JAMES R",
+      "contributor_first_name": "JAMES",
+      "contributor_last_name": "CARTER",
+      "entity_type": "IND",
+      "is_individual": true,
+      "contributor_state": "OK",
+      "contributor_city": "TULSA",
+      "contributor_zip": "74104",
+      "contributor_employer": "CARTER & LOWE LLP",
+      "contributor_occupation": "ATTORNEY",
+      "contribution_receipt_amount": 1500.0,
+      "contribution_receipt_date": "2024-02-09",
+      "committee_id": "C00222222",
+      "committee": { "committee_id": "C00222222", "name": "FRIENDS OF DALE HARTWELL" }
+    },
+    {
+      "sub_id": "4081320240000006",
+      "contributor_name": "BEGAYE, RAYMOND",
+      "contributor_first_name": "RAYMOND",
+      "contributor_last_name": "BEGAYE",
+      "entity_type": "IND",
+      "is_individual": true,
+      "contributor_state": "OK",
+      "contributor_city": "OKLAHOMA CITY",
+      "contributor_zip": "73102",
+      "contributor_employer": "SOONER STATE GOVERNMENT RELATIONS",
+      "contributor_occupation": "GOVERNMENT AFFAIRS",
+      "contribution_receipt_amount": 500.0,
+      "contribution_receipt_date": "2024-07-01",
+      "committee_id": "C00333333",
+      "committee": { "committee_id": "C00333333", "name": "SOONER VICTORY FUND" }
+    },
+    {
+      "sub_id": "4081320240000007",
+      "contributor_name": "MARTINEZ, ELENA",
+      "contributor_first_name": "ELENA",
+      "contributor_last_name": "MARTINEZ",
+      "entity_type": "IND",
+      "is_individual": true,
+      "contributor_state": "OK",
+      "contributor_city": "NORMAN",
+      "contributor_zip": "73069",
+      "contributor_employer": "NORMAN PUBLIC SCHOOLS",
+      "contributor_occupation": "TEACHER",
+      "contribution_receipt_amount": 1000.0,
+      "contribution_receipt_date": "2024-08-22",
+      "committee_id": "C00111111",
+      "committee": { "committee_id": "C00111111", "name": "OKLAHOMA PROSPERITY PAC" }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "H4OK05123",
+      "name": "HARTWELL, DALE",
+      "state": "OK",
+      "office": "H",
+      "principal_committee_id": "C00222222",
+      "principal_committee_name": "FRIENDS OF DALE HARTWELL"
+    }
+  ]
+}
