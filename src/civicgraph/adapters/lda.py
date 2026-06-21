@@ -83,8 +83,19 @@ class LDAAdapter(SourceAdapter):
                 ).strip()
                 if not name:
                     continue
+                # Enrich the lobbyist with their registrant (firm) as a matching
+                # hint: a lobbyist is employed_by the registrant, and the firm's
+                # state is the best available locality signal for resolution.
                 lob_ref = EntityRef(
-                    name=name, kind="person", attrs=_clean({"local_id": _id(lob.get("id"))})
+                    name=name,
+                    kind="person",
+                    attrs=_clean(
+                        {
+                            "local_id": _id(lob.get("id")),
+                            "employer": registrant.get("name"),
+                            "state": registrant.get("state"),
+                        }
+                    ),
                 )
                 out.append(
                     StagingRecord(

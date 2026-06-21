@@ -85,34 +85,20 @@ def build_graph(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
         d_id = upsert(source, dst)
         edges.append((f"{source}:{record_id}", s_id, d_id, etype, amount, date, source, url, as_of))
 
-    # nodes
+    # nodes (carry alias variants so identity can be rebuilt from this table alone)
     db.executemany(
         con,
-        "INSERT INTO nodes (raw_id, source, kind, name, norm_name, attrs_json) VALUES (?,?,?,?,?,?)",
-        [
-            (n.raw_id, n.source, n.kind, n.display_name, n.norm_name, db.dumps(n.attrs))
-            for n in nodes.values()
-        ],
-    )
-    # identity node_map (each raw node is its own canonical entity, pre-resolution)
-    db.executemany(
-        con,
-        "INSERT INTO node_map (raw_id, entity_id) VALUES (?, ?)",
-        [(n.raw_id, n.raw_id) for n in nodes.values()],
-    )
-    # entities (one per raw node)
-    db.executemany(
-        con,
-        "INSERT INTO entities (id, kind, canonical_name, aliases_json, attrs_json, sources_json) "
-        "VALUES (?,?,?,?,?,?)",
+        "INSERT INTO nodes (raw_id, source, kind, name, norm_name, aliases_json, attrs_json) "
+        "VALUES (?,?,?,?,?,?,?)",
         [
             (
                 n.raw_id,
+                n.source,
                 n.kind,
                 n.display_name,
+                n.norm_name,
                 db.dumps(sorted(n.names)),
                 db.dumps(n.attrs),
-                db.dumps([n.source]),
             )
             for n in nodes.values()
         ],
@@ -124,5 +110,30 @@ def build_graph(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
         "VALUES (?,?,?,?,?,?,?,?,?)",
         edges,
     )
+    # identity map: each raw node is its own canonical entity, pre-resolution
+    write_identity(con)
 
     return {"nodes": len(nodes), "edges": len(edges)}
+
+
+def write_identity(con: duckdb.DuckDBPyConnection) -> None:
+    """(Re)set node_map + entities to identity (one entity per raw node).
+
+    Reads only the ``nodes`` table, so it is the idempotent starting point both
+    for the freshly-built graph (M3) and for each resolution run (M4)."""
+    con.execute("DELETE FROM node_map")
+    con.execute("DELETE FROM entities")
+    rows = con.execute(
+        "SELECT raw_id, source, kind, name, aliases_json, attrs_json FROM nodes"
+    ).fetchall()
+    db.executemany(
+        con,
+        "INSERT INTO node_map (raw_id, entity_id) VALUES (?, ?)",
+        [(r[0], r[0]) for r in rows],
+    )
+    db.executemany(
+        con,
+        "INSERT INTO entities (id, kind, canonical_name, aliases_json, attrs_json, sources_json) "
+        "VALUES (?,?,?,?,?,?)",
+        [(r[0], r[2], r[3], r[4], r[5], db.dumps([r[1]])) for r in rows],
+    )

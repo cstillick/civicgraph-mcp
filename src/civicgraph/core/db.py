@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS nodes (
     kind              VARCHAR NOT NULL,
     name              VARCHAR NOT NULL,
     norm_name         VARCHAR NOT NULL,
+    aliases_json      VARCHAR NOT NULL DEFAULT '[]',
     attrs_json        VARCHAR NOT NULL DEFAULT '{}'
 );
 

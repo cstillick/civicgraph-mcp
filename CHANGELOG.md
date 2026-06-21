@@ -4,6 +4,12 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### M4 — Entity resolution (the core)
+- `resolve/blocking.py`: candidate-pair generation (cross-source, same-kind, shared block key) to avoid O(n²).
+- `resolve/score.py`: explainable weighted-feature scoring — a strong name alone never merges; identity needs corroboration (shared employer/firm, state, zip), and conflicting state is penalized hard. Every score ships with its features.
+- `resolve/merge.py`: threshold decisions (≥HIGH auto-merge, LOW–HIGH candidate, <LOW ignore), union-find clustering, non-destructive canonical-entity rebuild (edges untouched, re-runnable), `match_candidates` persisted with features + decision, and `resolve_entity` with alternatives.
+- `civicgraph resolve` / `resolve-name`. On the sample slice: 6 cross-source entities merge (Redbud across all 3 sources), the two same-name "James Carter"s stay separate (0.23, state conflict), and `resolve_entity("James Carter", employer+state)` returns the right one at 0.97. +7 tests.
+
 ### M3 — Build the graph (pre-resolution)
 - `resolve/normalize.py`: shared name normalizer (`"LAST, FIRST"` → `"first last"`, org-suffix stripping) used for node-keying and (later) matching.
 - `graph/build.py`: staging → raw per-source `nodes` (deduped by stable `local_id` else normalized name [+ state for people]) + `edges`, with an **identity** `node_map`/`entities` so the graph is queryable on one source before any merge.

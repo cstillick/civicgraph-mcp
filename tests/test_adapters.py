@@ -20,7 +20,7 @@ def test_fec_normalizes_donations_and_candidate_links() -> None:
 
     whit = next(r for r in donated if r.src.name == "WHITFIELD, MARGARET A")
     assert whit.src.kind == "person"
-    assert whit.src.attrs["employer"] == "REDBUD ENERGY PARTNERS"
+    assert whit.src.attrs["employer"] == "SOONER STATE GOVERNMENT RELATIONS"
     assert whit.src.attrs["state"] == "OK"
     assert whit.dst.kind == "committee"
     assert whit.dst.attrs["local_id"] == "C00222222"

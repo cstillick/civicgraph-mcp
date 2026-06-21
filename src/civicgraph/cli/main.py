@@ -109,6 +109,39 @@ def build() -> None:
 
 
 @app.command()
+def resolve() -> None:
+    """Run entity resolution over the built graph (merges cross-source entities)."""
+    from civicgraph.resolve.merge import resolve as run_resolve
+
+    con = db.connect()
+    try:
+        summary = run_resolve(con)
+    finally:
+        con.close()
+    typer.echo("Resolution complete:")
+    typer.echo(json.dumps(summary, indent=2))
+
+
+@app.command("resolve-name")
+def resolve_name(
+    name: str = typer.Argument(..., help="Name or organization to resolve."),
+    state: str = typer.Option("", "--state", help="State hint, e.g. OK."),
+    employer: str = typer.Option("", "--employer", help="Employer/firm hint."),
+    kind: str = typer.Option("", "--kind", help="person|org|committee|candidate|agency."),
+) -> None:
+    """Resolve a name to a canonical entity, with confidence and the features."""
+    from civicgraph.resolve.merge import resolve_entity
+
+    hints = {k: v for k, v in {"state": state, "employer": employer, "kind": kind}.items() if v}
+    con = db.connect()
+    try:
+        result = resolve_entity(con, name, hints)
+    finally:
+        con.close()
+    typer.echo(json.dumps(result.model_dump(), indent=2))
+
+
+@app.command()
 def serve() -> None:
     """Run the MCP server over stdio."""
     from civicgraph.server.app import run_stdio
