@@ -57,6 +57,16 @@ def stats() -> None:
 
 
 @app.command()
+def slices() -> None:
+    """List the available bounded data slices."""
+    from civicgraph.core.slices import list_slices
+
+    for s in list_slices():
+        typer.echo(f"{s.name}  (state={s.state}, cycle={s.cycle}, years={s.years})")
+        typer.echo(f"    {s.description}")
+
+
+@app.command()
 def serve() -> None:
     """Run the MCP server over stdio."""
     from civicgraph.server.app import run_stdio
