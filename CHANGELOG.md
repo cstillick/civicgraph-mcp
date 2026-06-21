@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented here.
 
-## [Unreleased]
+## [0.1.0] — first release
+
+A linked money-in-politics knowledge-graph MCP across FEC donations, Senate LDA
+lobbying, and USASpending contracts, with explainable entity resolution at its
+core. The full pipeline (ingest → build → resolve → query) runs offline on
+committed samples; resolution quality is measured (P/R/F1 = 1.0 on a hand-labeled
+gold set with a clean confidence margin).
+
+### M6 — Evaluation + hardening
+- `eval.py` + `samples/eval_labels.json`: hand-labeled gold set (8 positives, 4 negatives incl. adversarial same-firm colleagues), end-to-end precision/recall/F1 + confidence margin. `civicgraph eval`; results in `docs/resolution-eval.md`; asserted in CI.
+- GitHub Actions CI (uv sync --frozen, ruff check + format, pytest) — fully offline.
+- Friendly CLI errors (unknown slice), verified README quick-start, full CLI pipeline test. 38 tests pass.
 
 ### M5 — Graph query tools
 - `graph/query.py`: `path_between` (BFS shortest sourced path between two entities) and `search` (fuzzy full-text over names + aliases).

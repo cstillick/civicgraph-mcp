@@ -1,0 +1,18 @@
+{
+  "description": "Hand-labeled gold pairs for the oklahoma-2024 sample slice. Each pair names a source record on each side (by source + a unique name substring); `same` is the ground truth for whether they are the same real-world entity. The evaluator checks whether resolution put them in the same canonical entity.",
+  "pairs": [
+    {"a": {"source": "fec", "name": "REDBUD"}, "b": {"source": "lda", "name": "Redbud"}, "same": true, "note": "Redbud as donor (FEC) and lobbying client (LDA)"},
+    {"a": {"source": "fec", "name": "REDBUD"}, "b": {"source": "usaspending", "name": "REDBUD"}, "same": true, "note": "Redbud as donor (FEC) and contractor (USASpending)"},
+    {"a": {"source": "lda", "name": "Redbud"}, "b": {"source": "usaspending", "name": "REDBUD"}, "same": true, "note": "Redbud as lobbying client and contractor"},
+    {"a": {"source": "fec", "name": "HEARTLAND"}, "b": {"source": "usaspending", "name": "HEARTLAND"}, "same": true, "note": "Heartland as donor and defense contractor"},
+    {"a": {"source": "lda", "name": "Tallgrass"}, "b": {"source": "usaspending", "name": "TALLGRASS"}, "same": true, "note": "Tallgrass as lobbying client and EPA contractor"},
+    {"a": {"source": "fec", "name": "SOONER STATE GOVERNMENT"}, "b": {"source": "lda", "name": "Sooner State Government"}, "same": true, "note": "Sooner State as donor and registrant"},
+    {"a": {"source": "fec", "name": "WHITFIELD"}, "b": {"source": "lda", "name": "Whitfield"}, "same": true, "note": "Margaret Whitfield as donor and lobbyist"},
+    {"a": {"source": "fec", "name": "BEGAYE"}, "b": {"source": "lda", "name": "Begaye"}, "same": true, "note": "Raymond Begaye as donor and lobbyist"},
+
+    {"a": {"source": "fec", "name": "CARTER"}, "b": {"source": "lda", "name": "Carter"}, "same": false, "note": "Two different James Carters (Tulsa attorney vs DC lobbyist)"},
+    {"a": {"source": "fec", "name": "WHITFIELD"}, "b": {"source": "fec", "name": "BEGAYE"}, "same": false, "note": "Different people"},
+    {"a": {"source": "fec", "name": "REDBUD"}, "b": {"source": "fec", "name": "HEARTLAND"}, "same": false, "note": "Different organizations"},
+    {"a": {"source": "fec", "name": "SOONER STATE GOVERNMENT"}, "b": {"source": "fec", "name": "SOONER VICTORY"}, "same": false, "note": "Lobbying firm vs PAC, similar name, different entity/kind"}
+  ]
+}

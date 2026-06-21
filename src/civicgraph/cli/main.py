@@ -27,6 +27,16 @@ app = typer.Typer(
 )
 
 
+def _get_slice_or_exit(name: str):
+    from civicgraph.core.slices import get_slice
+
+    try:
+        return get_slice(name)
+    except KeyError as exc:
+        typer.echo(str(exc).strip("\"'"), err=True)
+        raise typer.Exit(1) from None
+
+
 @app.command()
 def version() -> None:
     """Print the civicgraph version."""
@@ -78,11 +88,10 @@ def ingest(
     ),
 ) -> None:
     """Ingest a slice into the staging table (offline samples by default)."""
-    from civicgraph.core.slices import get_slice
     from civicgraph.ingest import ingest_slice
 
     settings = get_settings()
-    slc = get_slice(slice_name)
+    slc = _get_slice_or_exit(slice_name)
     con = db.connect(settings)
     try:
         counts = ingest_slice(
@@ -203,6 +212,35 @@ def search(
     finally:
         con.close()
     typer.echo(json.dumps(result, indent=2))
+
+
+@app.command("eval")
+def eval_cmd(
+    slice_name: str = typer.Option("oklahoma-2024", "--slice", help="Slice to evaluate."),
+) -> None:
+    """Measure resolution quality (precision/recall/F1) on the labeled gold set."""
+    from civicgraph.eval import evaluate
+    from civicgraph.graph.build import build_graph
+    from civicgraph.ingest import ingest_slice
+    from civicgraph.resolve.merge import resolve as run_resolve
+
+    slc = _get_slice_or_exit(slice_name)
+    con = db.connect()
+    try:
+        ingest_slice(con, slc, as_of=date.today().isoformat())
+        build_graph(con)
+        run_resolve(con)
+        metrics = evaluate(con)
+    finally:
+        con.close()
+    rows = metrics.pop("rows")
+    typer.echo(json.dumps(metrics, indent=2))
+    typer.echo("\nPer-pair:")
+    for r in rows:
+        typer.echo(
+            f"  {r['outcome']:2}  conf={r['confidence']:.3f}  "
+            f"gold={'same' if r['gold_same'] else 'diff'}  {r['a']} <-> {r['b']}"
+        )
 
 
 @app.command()
