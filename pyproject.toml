@@ -1,0 +1,51 @@
+[project]
+name = "civicgraph-mcp"
+version = "0.1.0"
+description = "A money-in-politics knowledge graph as an MCP server — linking FEC donations, Senate LDA lobbying, and USASpending contracts via explainable entity resolution."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cooper Stillick" }]
+keywords = ["mcp", "campaign-finance", "lobbying", "entity-resolution", "knowledge-graph", "fec", "usaspending"]
+
+dependencies = [
+    "mcp>=1.2.0",
+    "duckdb>=1.1.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "rapidfuzz>=3.9",
+    "httpx>=0.27",
+    "typer>=0.12",
+]
+
+[project.scripts]
+civicgraph = "civicgraph.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/civicgraph"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501"]  # line length handled by formatter; long URLs/strings tolerated
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Import from the src/ tree directly. Robust across environments regardless of
+# how (or whether) the editable install wires up sys.path.
+pythonpath = ["src"]
